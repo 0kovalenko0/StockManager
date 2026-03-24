@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32228.430
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockManager", "StockManager\StockManager.csproj", "{B437C09C-2F50-4F54-8C9D-EDED29D74CFF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B437C09C-2F50-4F54-8C9D-EDED29D74CFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B437C09C-2F50-4F54-8C9D-EDED29D74CFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B437C09C-2F50-4F54-8C9D-EDED29D74CFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B437C09C-2F50-4F54-8C9D-EDED29D74CFF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FD827043-C108-4904-945A-5D742589A8B7}
+	EndGlobalSection
+EndGlobal

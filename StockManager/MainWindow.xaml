@@ -1,0 +1,325 @@
+﻿<Window x:Class="StockManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StockManager"
+        xmlns:ScottPlot="clr-namespace:ScottPlot;assembly=ScottPlot.WPF"
+        mc:Ignorable="d"
+        Title="Управління запасами" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="TabControl">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Background" Value="#F2F2F2"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Century Gothic"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="HeaderTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" FontSize="16" FontFamily="Century Gothic"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Window.Background>
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="#FFB4CDFF" Offset="0"/>
+            <GradientStop Color="White" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <!--<Window.Background>
+        <ImageBrush ImageSource="/kot.png"/>
+    </Window.Background>-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/icon.png" Height="75" Width="89"/>
+                <Label FontSize="36" FontFamily="Century Gothic" Content="Система управління запасами " HorizontalAlignment="Left" FontStyle="Normal" FontWeight="Normal"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock FontSize="16" FontFamily="Century Gothic" HorizontalAlignment="Center" Text="Поточна дата: "/>
+                <TextBlock x:Name="dateLabel" Margin="0,0,20,0" FontSize="16" FontFamily="Century Gothic" HorizontalAlignment="Center" Text="{Binding Path=Date, StringFormat={}{0:dd/MM/yyyy}}"/>
+            </StackPanel>
+        </StackPanel>
+        <TabControl Grid.Row="1" Background="White">
+            <TabItem Header="Аналіз">
+                <ScrollViewer x:Name="analysisScrollViewer">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <GroupBox x:Name="groupBox2" Grid.Row="1" Header="АВС аналіз" Margin="10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Button x:Name="abcButton" Content="Провести анализ" Click="abcButton_Click" Width="200" Margin="10"/>
+                                <TabControl Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                    <TabItem Header="Категорія А">
+                                        <DataGrid x:Name="dataGridA" AutoGenerateColumns="False" MaxHeight="400">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Номер товару" Binding="{Binding wareId}"/>
+                                                <DataGridTextColumn Header="Назва товару" Binding="{Binding wareName}"/>
+                                                <DataGridTextColumn Header="Виручка" Binding="{Binding totalAmount}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </TabItem>
+                                    <TabItem Header="Категорія В">
+                                        <DataGrid x:Name="dataGridB" AutoGenerateColumns="False" MaxHeight="400">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Номер товару" Binding="{Binding wareId}"/>
+                                                <DataGridTextColumn Header="Назва товару" Binding="{Binding wareName}"/>
+                                                <DataGridTextColumn Header="Виручка" Binding="{Binding totalAmount}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </TabItem>
+                                    <TabItem Header="Категорія С">
+                                        <DataGrid x:Name="dataGridC" AutoGenerateColumns="False" MaxHeight="400">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Номер товару" Binding="{Binding wareId}"/>
+                                                <DataGridTextColumn Header="Назва товару" Binding="{Binding wareName}"/>
+                                                <DataGridTextColumn Header="Виручка" Binding="{Binding totalAmount}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox x:Name="groupBox1" Grid.Row="0" Header="Прогноз" Margin="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Label Grid.Row="0" Grid.Column="0" Content="Виберіть товар:" Margin="10"/>
+                                <ComboBox SelectedItem="{Binding Wares}" DisplayMemberPath="wareName" Grid.Row="0" Grid.Column="1" x:Name="waresForecastComboBox" SelectionChanged="waresForecastComboBox_SelectionChanged" Margin="10"/>
+                                <ScottPlot:WpfPlot Grid.Row="1" Grid.ColumnSpan="2" x:Name="WpfPlot1" Height="Auto"/>
+
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Замовлення">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="283*"/>
+                            <ColumnDefinition Width="101*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="EditOrder" HorizontalAlignment="Left" Content="Редагувати" Margin="339,5,0,5" Click="EditOrder_Click"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridOrder" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер&#x0a;замовлення" Binding="{Binding orderId}" />
+                                <DataGridTextColumn Header="Номер&#x0a;плану" Binding="{Binding planID}" />
+                                <DataGridTextColumn Header="Обсяг&#x0a;замовлення" Binding="{Binding orderAmount}" />
+                                <DataGridTextColumn Header="Вартість&#x0a;замовлення" Binding="{Binding orderPrice}" />
+                                <DataGridTextColumn Header="Дата доставки&#x0a;замовлення" Binding="{Binding orderDeliveryDate, StringFormat={}{0:dd/MM/yyyy}}" />
+                                <DataGridTextColumn Header="Статус&#x0a;замовлення" Binding="{Binding orderIsDelivered}" />
+                                <DataGridTextColumn Header="Рейтинг&#x0a;замовлення" Binding="{Binding orderRating}" />
+                                <DataGridTextColumn Header="Коментар до замовлення" Binding="{Binding orderComment}" />
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Плани закупок">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddPlan"  Grid.Column="0" Content="Додати" Margin="5" Click="AddPlan_Click"/>
+                        <Button x:Name="EditPlan"  Grid.Column="1" Content="Редагувати" Margin="5" Click="EditPlan_Click"/>
+                        <Button x:Name="DeletePlan"  Grid.Column="2" Content="Видалити" Margin="5"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridPlan" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер&#x0a;плану" Binding="{Binding planId}" />
+                                <DataGridTextColumn Header="Назва&#x0a;товару" Binding="{Binding Wares.wareName}" />
+                                <DataGridTextColumn Header="Назва&#x0a;постачальника" Binding="{Binding Supplier.supplierName}" />
+                                <DataGridTextColumn Header="Назва&#x0a;складу" Binding="{Binding Warehouse.warehouseName}" />
+                                <DataGridTextColumn Header="Дата&#x0a;плану" Binding="{Binding planDate, StringFormat={}{0:dd/MM/yyyy}}" />
+                                <DataGridTextColumn Header="Контрольний&#x0a;період" Binding="{Binding planInterval, StringFormat={}{0} днів}" />
+                                <DataGridTextColumn Header="Статус&#x0a;плану" Binding="{Binding planIsActive}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Товари">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddWare"  Grid.Column="0" Content="Додати" Margin="5" Click="AddWare_Click"/>
+                        <Button x:Name="EditWare"  Grid.Column="1" Content="Редагувати" Margin="5" Click="EditWare_Click"/>
+                        <Button x:Name="DeleteWare"  Grid.Column="2" Content="Видалити" Margin="5" Click="DeleteWare_Click"/>
+                    </Grid>
+                    <TextBox Grid.Row="1" x:Name="searchTextBox" TextChanged="SearchTextBox_TextChanged" Margin="10,5,10,5" FontSize="16"/>
+                    <ScrollViewer Grid.Row="2" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridWares" AutoGenerateColumns="False" IsReadOnly="True" >
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding wareId}" />
+                                <DataGridTextColumn Header="Назва" Binding="{Binding wareName}" />
+                                <DataGridTextColumn Header="Кількість" Binding="{Binding wareAmount}" />
+                                <DataGridTextColumn Header="Ціна&#x0a;закупки" Binding="{Binding warePrice}" />
+                                <DataGridTextColumn Header="Націнка&#x0a;продажі" Binding="{Binding wareMarkup}" />
+                                <DataGridTextColumn Header="Ціна&#x0a;зберігання" Binding="{Binding wareStoragePrice}" />
+                                <DataGridTextColumn Header="Категорія" Binding="{Binding Category.categoryName}" />
+                                <DataGridTextColumn Header="Процент&#x0a;знижки" Binding="{Binding wareDiscount, StringFormat={}{0}%}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Продажі">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddSale"  Grid.Column="0" Content="Додати" Margin="5" Click="AddSale_Click"/>
+                        <Button x:Name="EditSale"  Grid.Column="1" Content="Редагувати" Margin="5" Click="EditSale_Click"/>
+                    </Grid>
+                    <TextBox Grid.Row="1" x:Name="searchTextBox2" TextChanged="SearchTextBox2_TextChanged" Margin="10,5,10,5" FontSize="16"/>
+                    <ScrollViewer Grid.Row="2" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridSales" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер&#x0a;продажі" Binding="{Binding saleId}" />
+                                <DataGridTextColumn Header="Назва&#x0a;товару" Binding="{Binding Wares.wareName}" />
+                                <DataGridTextColumn Header="Продана кількість" Binding="{Binding saleAmount}" />
+                                <DataGridTextColumn Header="Загальна ціна" Binding="{Binding saleTotalPrice}" />
+                                <DataGridTextColumn Header="Дата" SortMemberPath="saleDate" Binding="{Binding saleDate, StringFormat={}{0:dd/MM/yyyy}}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Постачальники">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddSupplier"  Grid.Column="0" Content="Додати" Margin="5" Click="AddSupplier_Click"/>
+                        <Button x:Name="EditSupplier"  Grid.Column="1" Content="Редагувати" Margin="5" Click="EditSupplier_Click"/>
+                        <Button x:Name="DeleteSupplier"  Grid.Column="2" Content="Видалити" Margin="5" Click="DeleteSupplier_Click"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridSupplier" AutoGenerateColumns="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер&#x0a;постачальника" Binding="{Binding supplierId}" />
+                                <DataGridTextColumn Header="Назва&#x0a;постачальника" Binding="{Binding supplierName}" />
+                                <DataGridTextColumn Header="Адреса постачальника" Binding="{Binding supplierAdress}" />
+                                <DataGridTextColumn Header="Контакти постачальника" Binding="{Binding supplierContacts}" />
+                                <DataGridTextColumn Header="Час&#x0a;доставки" Binding="{Binding supplierDeliveryTime, StringFormat={}{0} днів}" />
+                                <DataGridTextColumn Header="Рейтинг&#x0a;постачальника" Binding="{Binding supplierRating}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Склади">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddWarehouse" Grid.Column="0" Content="Додати" Margin="10" Click="AddWarehouse_Click"/>
+                        <Button x:Name="EditWarehouse" Grid.Column="1" Content="Редагувати" Margin="10" Click="EditWarehouse_Click"/>
+                        <Button x:Name="DeleteWarehouse" Grid.Column="2" Content="Видалити" Margin="10" Click="DeleteWarehouse_Click"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <DataGrid x:Name="dataGridWarehouse" AutoGenerateColumns="False" IsReadOnly="True" Width="730">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер складу" Binding="{Binding warehouseId}" />
+                                <DataGridTextColumn Header="Назва складу" Binding="{Binding warehouseName}" />
+                                <DataGridTextColumn Header="Адреса складу" Binding="{Binding warehouseAdress}" />
+                                <DataGridTextColumn Header="Місткість складу" Binding="{Binding warehouseCapacity}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Налаштування">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock x:Name="dateLabel2" VerticalAlignment="Center" FontSize="24" FontFamily="Century Gothic" Text="{Binding Path=Date, StringFormat={}{0:dd/MM/yyyy}}"/>
+                        <Button x:Name="dateButton" Content="+1" Height="50" Width="50" Click="dateButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

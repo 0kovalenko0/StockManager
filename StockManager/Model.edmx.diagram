@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8fca2bbe56c743f8a4c23d3856ddf998" Name="Diagram1">
+        <EntityTypeShape EntityType="DPModel.Category" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Order" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Plan" Width="1.5" PointX="7.5" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Sales" Width="1.5" PointX="7.5" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Supplier" Width="1.5" PointX="5.25" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Type" Width="1.5" PointX="0.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Warehouse" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DPModel.Wares" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <AssociationConnector Association="DPModel.FK__Category__typeId__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Wares__categoryI__2A164134" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Order__planID__40F9A68C" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Plan__supplierId__30C33EC3" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Plan__warehouseI__31B762FC" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Plan__wareId__2FCF1A8A" ManuallyRouted="false" />
+        <AssociationConnector Association="DPModel.FK__Sales__wareId__2CF2ADDF" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
