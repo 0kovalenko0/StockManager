@@ -53,7 +53,7 @@ namespace StockManager
             if (_currentWare.wareId == 0)
             {
                 DPEntities.GetContext().Wares.Add(_currentWare);
-                //MessageBox.Show("ok");
+                MessageBox.Show("ok");
             }
             try
             {

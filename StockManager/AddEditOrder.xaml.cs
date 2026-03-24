@@ -20,6 +20,7 @@ namespace StockManager
     public partial class AddEditOrder : Window
     {
         public event EventHandler OrderChange;
+        //test
         private Order _currentOrder = new Order();
 
         public AddEditOrder(Order selectedOrder)

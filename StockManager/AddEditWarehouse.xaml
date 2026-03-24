@@ -41,6 +41,6 @@
         <TextBox Text="{Binding warehouseName}" Grid.Row="1" Grid.Column="1" Margin="10,7,10,10"/>
         <TextBox Text="{Binding warehouseAdress}" Grid.Row="2" Grid.Column="1" Margin="10,7,10,10"/>
         <TextBox Text="{Binding warehouseCapacity}" Grid.Row="3" Grid.Column="1" Margin="10,7,10,10"/>
-        <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Зберегти" Name="button_Save"  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" FontFamily="Century Gothic" Height="43" Width="144" Click="button_Save_Click"/>
+        <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Зберегти" Name="button_Save"  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" FontFamily="Century Gothic" Height="43" Width="144" Click="Button_Save_Click"/>
     </Grid>
 </Window>

@@ -472,10 +472,11 @@ namespace StockManager
 
         private void CreateOrders(Plan plan)
         {
-            Order _currentOrder = new Order();
-
-            _currentOrder.planID = plan.planId;
-            _currentOrder.orderAmount = 33;
+            Order _currentOrder = new Order
+            {
+                planID = plan.planId,
+                orderAmount = 33
+            };
 
             int deliveryTime = DPEntities.GetContext().Supplier
                 .Where(w => w.supplierId == plan.supplierId)

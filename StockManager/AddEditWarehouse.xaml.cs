@@ -33,7 +33,7 @@ namespace StockManager
             DataContext = _currentWarehouse;
         }
 
-        private void button_Save_Click(object sender, RoutedEventArgs e)
+        private void Button_Save_Click(object sender, RoutedEventArgs e)
         {
             StringBuilder errors = new StringBuilder();
             if (string.IsNullOrEmpty(_currentWarehouse.warehouseName))
